@@ -1,0 +1,110 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T13:09:42.169Z",
+  "summary": "The diff implements most requirements across REQ-13 through REQ-18, but has several gaps. The backend tick engine, capacity storage, prediction generation, historical ring buffer, and system stats are present in backend/main.mo. Frontend hooks useZoneHistory and useSystemStats are added to useQueries.ts, and DashboardPage.tsx uses backend system stats. However, several specific acceptance criteria are not clearly satisfied based on the diff evidence.",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "Density level thresholds: LOW when risk < 40, MEDIUM when 40–70, HIGH when > 70",
+      "reason": "The backend main.mo uses riskThresholdLow=33 and riskThresholdMedium=66 for density classification, not the specified 40/70 thresholds from the acceptance criteria.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Store specific zone capacities: Gate A: 200, Gate B: 150, Shuttle Stop: 100, Event Hall: 500",
+      "reason": "DashboardPage.tsx uses different zone names and capacities (Main Entrance: 300, Library: 200, Cafeteria: 400, Sports Complex: 500, Admin Block: 150, Lecture Hall A: 250) rather than the specified Gate A/B/Shuttle Stop/Event Hall zones with the required capacities.",
+      "evidence": [
+        "frontend/src/pages/DashboardPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Prediction uses rate of change from the last 5 stored count snapshots per zone",
+      "reason": "The backend main.mo diff is truncated and the prediction generation function body is not visible, so it cannot be confirmed that predictions use the rate of change from the last 5 snapshots rather than a simpler method.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "getSystemStats() returns field named activeAlertCount",
+      "reason": "The SystemStats type in backend/main.mo shows the field as 'activeAlerts' not 'activeAlertCount', and useQueries.ts and DashboardPage.tsx both read it as activeAlerts.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "getSystemStats() returns field named tickCount",
+      "reason": "The SystemStats type uses 'tickCounter' instead of the spec-required 'tickCount'. DashboardPage.tsx reads systemStats.tickCounter.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/DashboardPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "backend/migration.mo module implementing a full data migration from old actor schema to new actor schema",
+      "reason": "The build request does not mention a migration module or any requirement to migrate from a previous schema. This is an entirely new file not requested.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "description": "HeatmapPanel fetching from a backend getHeatmap() query endpoint",
+      "reason": "While REQ-13 requires the backend to maintain a heatmap data grid, no requirement specifies a separate getHeatmap() query function or a frontend HeatmapPanel that calls it directly via a dedicated query.",
+      "evidence": [
+        "frontend/src/components/HeatmapPanel.tsx"
+      ]
+    },
+    {
+      "description": "useConfigureZoneCapacities mutation hook calling actor.configureZoneCapacities",
+      "reason": "REQ-14 only requires getZoneCapacities() query and storing capacities used in risk calculations. No requirement specifies a configureZoneCapacities mutation callable from the frontend.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ]
+    },
+    {
+      "description": "demoMode feature in DashboardPage and ZoneCard that multiplies people count and history values by 3",
+      "reason": "No requirement in the build request mentions a demo mode or any count multiplier feature.",
+      "evidence": [
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/components/ZoneCard.tsx"
+      ]
+    },
+    {
+      "description": "EdgeAIPanel component with an inlined useEdgeAISimulation hook using local useState rather than importing the existing hook",
+      "reason": "The build request constraint says existing simulation hooks must remain intact, implying they should be imported and reused. EdgeAIPanel.tsx instead defines its own inline simulation hook.",
+      "evidence": [
+        "frontend/src/components/EdgeAIPanel.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AlertsPanel.tsx",
+    "frontend/src/components/DensityClassificationPanel.tsx",
+    "frontend/src/components/EdgeAIPanel.tsx",
+    "frontend/src/components/HeatmapPanel.tsx",
+    "frontend/src/components/PredictionCard.tsx",
+    "frontend/src/components/PredictiveInsightsPanel.tsx",
+    "frontend/src/components/ZoneAnalyticsPanel.tsx",
+    "frontend/src/components/ZoneCard.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

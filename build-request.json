@@ -1,0 +1,143 @@
+{
+  "kind": "build_request",
+  "title": "Enhance backend with realistic data simulation logic and full frontend integration",
+  "projectName": "Campus Flow AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Expand the Motoko backend actor to implement a realistic incremental tick simulation engine. Each call to simulateTick() must update per-zone people counts using time-of-day-aware crowd behavior patterns (e.g., morning surge, midday peak, evening dispersal), compute risk scores (0–100) from counts relative to zone capacity thresholds, derive density levels (LOW/MEDIUM/HIGH) from risk scores, generate active alerts when risk exceeds 70, and update a 10×10 heatmap data grid with smooth interpolated intensity values based on zone congestion. Persist all state in stable actor variables so data accumulates across ticks.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "to add to backend to this projuct to make realistic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "simulateTick() updates people counts for all zones using a time-of-day sinusoidal or stepped pattern",
+        "Risk scores are derived from people count / zone capacity and stay within 0–100",
+        "Density level is LOW when risk < 40, MEDIUM when 40–70, HIGH when > 70",
+        "Active alerts are generated and stored when any zone risk score exceeds 70",
+        "Heatmap grid (10×10) values are updated each tick with smooth interpolation based on nearby zone intensities",
+        "All state is stored in stable variables and persists across tick calls"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add backend functions for zone capacity configuration: store a maximum capacity per zone (Gate A: 200, Gate B: 150, Shuttle Stop: 100, Event Hall: 500) and use these values to compute risk scores in the tick engine. Expose a query function getZoneCapacities() returning the capacity map.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "to add to backend to this projuct to make realistic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each zone has a stored capacity value used in risk score calculation",
+        "getZoneCapacities() returns all zone capacities",
+        "Risk score = min(100, (currentCount / capacity) * 100)"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement a backend prediction generation function that, on each simulateTick() call, computes predictions for each zone 10 and 15 minutes into the future by projecting the current trend (rate of change over the last 5 ticks) forward. Store up to 20 prediction records per zone and expose them via getPredictions(). Each prediction must include: zoneId, predictedCount, riskScore, timeWindowMinutes, and a suggested action derived from the predicted risk score.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "to add to backend to this projuct to make realistic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Predictions are generated for each zone at +10 and +15 minute horizons every tick",
+        "Prediction uses rate of change from the last 5 stored count snapshots per zone",
+        "getPredictions() returns all current predictions with zoneId, predictedCount, riskScore, timeWindowMinutes, suggestedAction",
+        "Predicted risk scores are clamped to 0–100",
+        "Suggested action is one of: 'Dispatch extra shuttle', 'Open additional gate', 'Trigger crowd safety alert', or 'No action required' based on predicted risk"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add a historical count snapshot ring buffer in the backend: store the last 25 people-count snapshots per zone each time simulateTick() is called. Expose a getZoneHistory(zoneId: Text) query function returning the array of historical counts for sparkline rendering. This replaces frontend-only history tracking in useZoneHistory.ts with authoritative backend data.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "to add to backend to this projuct to make realistic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each zone maintains a ring buffer of up to 25 historical people-count values",
+        "Ring buffer is updated on every simulateTick() call",
+        "getZoneHistory(zoneId) returns the array of historical counts in chronological order",
+        "History persists across ticks without resetting"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Add a getSystemStats() query function to the backend that returns aggregate statistics: total campus people count, overall campus risk score (weighted average across zones), number of active alerts, current scenario phase name (e.g., 'MORNING_SURGE', 'MIDDAY_PEAK', 'EVENING_DISPERSAL', 'NIGHT_LOW') derived from the simulated time-of-day cycle, and the current tick counter. This gives the frontend a single endpoint for top-level dashboard KPIs.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "to add to backend to this projuct to make realistic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "getSystemStats() returns totalPeopleCount, overallRiskScore, activeAlertCount, scenarioPhase, and tickCount",
+        "overallRiskScore is a weighted average of zone risk scores by zone capacity",
+        "scenarioPhase cycles through at least 4 named phases over the simulation timeline",
+        "tickCount increments by 1 on every simulateTick() call"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Update the frontend useQueries.ts hook and DashboardPage.tsx to consume real backend data from the new getZoneHistory(), getSystemStats(), and the updated getPredictions() functions. Remove frontend-only fallback simulation for data that is now served by the backend, and pass backend-sourced history arrays directly to ZoneCard sparklines and PredictiveInsightsPanel.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "to add to backend to this projuct to make realistic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useQueries.ts includes a useZoneHistory(zoneId) query hook calling the backend getZoneHistory function",
+        "useQueries.ts includes a useSystemStats() query hook calling the backend getSystemStats function",
+        "DashboardPage.tsx uses backend system stats for top-level KPIs instead of frontend-computed values",
+        "ZoneCard receives history data from the backend query rather than the frontend useZoneHistory hook",
+        "PredictiveInsightsPanel uses backend predictions with no frontend-only simulation fallback when backend data is available",
+        "All new hooks poll on the existing 2-second interval"
+      ]
+    }
+  ],
+  "constraints": [
+    "All Motoko logic must remain in backend/main.mo as a single actor",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "Existing frontend simulation hooks (useSimulatedDetection, useMultiCameraSimulation, useEdgeAISimulation) must remain intact for panels that purely simulate hardware metrics",
+    "Backend stable variables must be used for all persistent state to survive canister upgrades"
+  ],
+  "nonGoals": [
+    "Real YOLO or computer vision inference integration",
+    "External database or off-chain storage",
+    "Real camera feed ingestion",
+    "User authentication or role-based access control",
+    "Email or push alert notifications"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

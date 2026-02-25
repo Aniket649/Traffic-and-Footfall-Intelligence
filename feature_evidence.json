@@ -1,0 +1,27 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-usequeries-ts-hook-and-dashboardpage-tsx-to-consume-real-backend-data-from-the-new-getzonehistory-getsystemstats-and-the-updated-getpredictions-functions-remove-frontend-only-fallback-simulation-for-data-that-is-now-served-by-the-backend-and-pass-backend-sourced-history-arrays-directly-to-zonecard-sparklines-and-predictiveinsightspanel",
+      "featureTitle": "Update the frontend useQueries.ts hook and DashboardPage.tsx to consume real backend data from the new getZoneHistory(), getSystemStats(), and the updated getPredictions() functions. Remove frontend-only fallback simulation for data that is now served by the backend, and pass backend-sourced history arrays directly to ZoneCard sparklines and PredictiveInsightsPanel.",
+      "files": [
+        "frontend/src/components/DensityClassificationPanel.tsx",
+        "frontend/src/components/PredictiveInsightsPanel.tsx",
+        "frontend/src/components/ZoneCard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

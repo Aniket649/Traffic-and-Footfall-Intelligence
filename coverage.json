@@ -1,0 +1,99 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T13:09:42.172Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-13",
+        "summary": "Expand the Motoko backend actor to implement a realistic incremental tick simulation engine. Each call to simulateTick() must update per-zone people counts using time-of-day-aware crowd behavior patterns (e.g., morning surge, midday peak, evening dispersal), compute risk scores (0–100) from counts relative to zone capacity thresholds, derive density levels (LOW/MEDIUM/HIGH) from risk scores, generate active alerts when risk exceeds 70, and update a 10×10 heatmap data grid with smooth interpolated intensity values based on zone congestion. Persist all state in stable actor variables so data accumulates across ticks.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Add backend functions for zone capacity configuration: store a maximum capacity per zone (Gate A: 200, Gate B: 150, Shuttle Stop: 100, Event Hall: 500) and use these values to compute risk scores in the tick engine. Expose a query function getZoneCapacities() returning the capacity map.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement a backend prediction generation function that, on each simulateTick() call, computes predictions for each zone 10 and 15 minutes into the future by projecting the current trend (rate of change over the last 5 ticks) forward. Store up to 20 prediction records per zone and expose them via getPredictions(). Each prediction must include: zoneId, predictedCount, riskScore, timeWindowMinutes, and a suggested action derived from the predicted risk score.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add a historical count snapshot ring buffer in the backend: store the last 25 people-count snapshots per zone each time simulateTick() is called. Expose a getZoneHistory(zoneId: Text) query function returning the array of historical counts for sparkline rendering. This replaces frontend-only history tracking in useZoneHistory.ts with authoritative backend data.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Add a getSystemStats() query function to the backend that returns aggregate statistics: total campus people count, overall campus risk score (weighted average across zones), number of active alerts, current scenario phase name (e.g., 'MORNING_SURGE', 'MIDDAY_PEAK', 'EVENING_DISPERSAL', 'NIGHT_LOW') derived from the simulated time-of-day cycle, and the current tick counter. This gives the frontend a single endpoint for top-level dashboard KPIs.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Update the frontend useQueries.ts hook and DashboardPage.tsx to consume real backend data from the new getZoneHistory(), getSystemStats(), and the updated getPredictions() functions. Remove frontend-only fallback simulation for data that is now served by the backend, and pass backend-sourced history arrays directly to ZoneCard sparklines and PredictiveInsightsPanel.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/ZoneCard.tsx",
+          "frontend/src/components/PredictiveInsightsPanel.tsx",
+          "frontend/src/components/DensityClassificationPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/ZoneCard.tsx",
+          "frontend/src/components/PredictiveInsightsPanel.tsx",
+          "frontend/src/components/DensityClassificationPanel.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AlertsPanel.tsx",
+    "frontend/src/components/DensityClassificationPanel.tsx",
+    "frontend/src/components/EdgeAIPanel.tsx",
+    "frontend/src/components/HeatmapPanel.tsx",
+    "frontend/src/components/PredictionCard.tsx",
+    "frontend/src/components/PredictiveInsightsPanel.tsx",
+    "frontend/src/components/ZoneAnalyticsPanel.tsx",
+    "frontend/src/components/ZoneCard.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

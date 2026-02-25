@@ -1,0 +1,15 @@
+{
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend interactions including useZones, useAlerts, usePredictions, useZoneHistory(zoneId), useSystemStats, useSimulateTick, useInitializeZones, and useConfigureZoneCapacities — all polling at 2-second intervals.",
+  "frontend/src/pages/DashboardPage.tsx": "Main dashboard page that initializes zones, drives auto-tick simulation, and displays KPI cards (totalPeople, overallRisk, activeAlerts, scenarioPhase) sourced from the backend useSystemStats hook, plus all sub-panels.",
+  "frontend/src/components/ZoneCard.tsx": "Zone card component that fetches backend historical snapshots via useZoneHistory(zone.id) and renders occupancy, risk bar, and a sparkline chart from the last 25 backend history points.",
+  "frontend/src/components/PredictiveInsightsPanel.tsx": "Displays backend predictions filtered to +10 and +15 minute windows with risk badges, suggested actions, and predicted counts — no frontend simulation fallback.",
+  "frontend/src/components/DensityClassificationPanel.tsx": "Campus-wide density panel accepting totalPeopleCount, overallRiskScore, and activeAlertCount as props from backend SystemStats, with a gauge, stats, and per-zone breakdown.",
+  "frontend/src/components/AlertsPanel.tsx": "Alerts panel that renders backend Alert objects sorted by timestamp with type icons, risk badges, and formatted timestamps.",
+  "frontend/src/components/HeatmapPanel.tsx": "Heatmap panel that fetches the 10×10 grid from the backend getHeatmap() query and renders colored cells with a risk legend.",
+  "frontend/src/components/EdgeAIPanel.tsx": "Simulated edge AI metrics panel showing inference latency, model accuracy, GPU utilization, and node online/offline status using local state simulation.",
+  "frontend/src/App.tsx": "Root app component wrapping DashboardPage in a React Query QueryClientProvider.",
+  "frontend/src/index.css": "Global styles with OKLCH color tokens for light/dark modes, Inter and JetBrains Mono font imports, and semantic CSS variables.",
+  "frontend/tailwind.config.js": "Tailwind configuration mapping all CSS variable color tokens, custom font families (Inter, JetBrains Mono), border radius, and animation keyframes.",
+  "frontend/src/components/PredictionCard.tsx": "Prediction card component using the correct backend Prediction field names (`riskScore` and `predictedCount`) to display predicted occupancy, risk bar, suggested action, and AI confidence.",
+  "frontend/src/components/ZoneAnalyticsPanel.tsx": "Zone analytics panel using the default import of ZoneCard (which self-manages history fetching) and the simplified props interface without the removed `zoneHistory`, `isExpanded`, and `onClick` props."
+}

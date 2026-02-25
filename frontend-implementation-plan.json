@@ -1,0 +1,46 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Enhance backend with realistic data simulation logic and full frontend integration",
+  "requirements": [
+    {
+      "id": "REQ-18",
+      "summary": "Update frontend to consume real backend data from getZoneHistory(), getSystemStats(), and getPredictions() functions, removing frontend-only simulation fallbacks",
+      "acceptanceCriteria": [
+        "useQueries.ts includes a useZoneHistory(zoneId) query hook calling the backend getZoneHistory function",
+        "useQueries.ts includes a useSystemStats() query hook calling the backend getSystemStats function",
+        "DashboardPage.tsx uses backend system stats for top-level KPIs instead of frontend-computed values",
+        "ZoneCard receives history data from the backend query rather than the frontend useZoneHistory hook",
+        "PredictiveInsightsPanel uses backend predictions with no frontend-only simulation fallback when backend data is available",
+        "All new hooks poll on the existing 2-second interval"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add useZoneHistory(zoneId: string) query hook that calls backend.getZoneHistory and returns an array of HistoricalSnapshot objects. Add useSystemStats() query hook that calls backend.getSystemStats and returns SystemStats including totalPeopleCount, overallRiskScore, activeAlertCount, scenarioPhase, and tickCount. Configure both hooks to poll with a 2000ms refetchInterval matching existing zone queries. Map backend bigint timestamps and counts to JavaScript numbers for frontend consumption."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Import and invoke useSystemStats() hook to fetch backend system statistics. Replace frontend-computed totalPeopleCount, overallRiskScore, and activeAlertCount with values from backend SystemStats. Pass backend scenarioPhase to components that display scenario state. Remove local aggregation logic that duplicates backend calculations. Retain demo mode multipliers only for visual amplification when demo mode is active, applying them to backend-sourced values rather than computing stats from scratch."
+        },
+        {
+          "path": "frontend/src/components/ZoneCard.tsx",
+          "operation": "modify",
+          "description": "Replace the useZoneHistory hook call with useZoneHistory(zone.id) from useQueries.ts to fetch backend historical snapshots. Map the returned HistoricalSnapshot array (with bigint counts) to the number array expected by the sparkline chart. Remove dependency on the frontend-only useZoneHistory hook from hooks/useZoneHistory.ts for history data. Ensure sparkline renders the last 25 data points from backend history in chronological order."
+        },
+        {
+          "path": "frontend/src/components/PredictiveInsightsPanel.tsx",
+          "operation": "modify",
+          "description": "Remove or disable frontend-only prediction simulation fallback logic. Use predictions array from the usePredictions() hook (already fetching backend getPredictions()) as the authoritative data source. Filter predictions to show only those with timeWindowMinutes of 10 or 15. Map backend bigint fields (predictedCount, riskScore, timeWindowMinutes) to numbers. Derive high-risk badge count from backend predictions where riskScore > 70. Ensure the panel gracefully handles empty predictions array during initial load or when no predictions are available."
+        },
+        {
+          "path": "frontend/src/components/DensityClassificationPanel.tsx",
+          "operation": "modify",
+          "description": "Update the panel to consume totalPeopleCount and overallRiskScore from the backend SystemStats passed down via props from DashboardPage. Remove local aggregation of zone data for campus-wide KPIs. Use backend overallRiskScore directly for the risk gauge and density level derivation (LOW < 40, MEDIUM 40-70, HIGH > 70). Display activeAlertCount from backend stats in the alert banner when risk exceeds 70."
+        }
+      ]
+    }
+  ]
+}

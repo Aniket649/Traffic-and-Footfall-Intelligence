@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "AI-powered Traffic & Footfall Intelligence dashboard for a Smart Campus (AMD Hackathon prototype). Features real-time crowd monitoring with simulated CCTV/webcam feeds, YOLO-based people detection with bounding boxes, crowd density classification (LOW/MEDIUM/HIGH) with risk scores 0-100, live animated heatmap overlays showing congestion hotspots, zone-based analytics (Gate A, Gate B, Shuttle Stop), predictive congestion insights 10-15 minutes ahead with actionable suggestions, edge AI simulation optimized for AMD hardware, and a polished interactive dashboard with REST API structure. Designed to impress hackathon judges with smart city scalability narrative.",
+  "architectural_notes": [
+    "Edge-first architecture: inference simulated on-device (AMD edge hardware), only aggregated results sent to cloud to minimize bandwidth and preserve data privacy",
+    "Simulated data feeds replace actual CCTV/YOLO inference for hackathon MVP; architecture designed so real model can be swapped in",
+    "REST API layer decouples frontend dashboard from backend analytics engine",
+    "Zone definitions stored as configurable polygons/regions enabling scalability to city-wide deployment",
+    "Backend should implement realistic simulation patterns: Gaussian crowd distributions, time-of-day fluctuations, event-driven surges, and correlated zone data rather than pure random noise"
+  ],
+  "known_issues": [
+    "All computer vision inference is simulated for the MVP - real YOLO integration would require additional hardware/setup beyond 48-hour scope"
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-full-screen-dashboard-layout-with-a-dark-high-tech-smart-city-visual-theme-deep-charcoal-slate-backgrounds-neon-accent-colors-amber-teal-red-for-alerts-monospaced-data-typography-and-grid-based-panel-layout-applied-consistently-across-all-views-to-convey-an-amd-edge-ai-hackathon-prototype-aesthetic",
+      "title": "Build a full-screen dashboard layout with a dark, high-tech smart-city visual theme — deep charcoal/slate backgrounds, neon accent colors (amber, teal, red for alerts), monospaced data typography, and grid-based panel layout — applied consistently across all views to convey an AMD Edge AI hackathon prototype aesthetic.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-simulated-real-time-people-detection-panel-that-displays-a-mock-cctv-webcam-video-frame-canvas-with-animated-bounding-boxes-drawn-around-detected-people-a-live-running-people-count-ticker-and-a-yolo-model-inference-latency-readout-simulated-ms-value-animate-bounding-boxes-to-move-slightly-each-tick-to-simulate-live-detection",
+      "title": "Implement a simulated real-time people detection panel that displays a mock CCTV/webcam video frame canvas with animated bounding boxes drawn around detected 'people', a live running people count ticker, and a YOLO model inference latency readout (simulated ms value). Animate bounding boxes to move slightly each tick to simulate live detection.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-crowd-density-classification-panel-showing-the-current-overall-campus-density-level-low-medium-high-as-a-large-colored-badge-an-animated-risk-score-gauge-0-100-rendered-as-a-circular-arc-or-radial-progress-indicator-and-a-threshold-alert-banner-that-appears-in-red-when-risk-score-exceeds-70",
+      "title": "Build a crowd density classification panel showing the current overall campus density level (LOW / MEDIUM / HIGH) as a large colored badge, an animated risk score gauge (0–100) rendered as a circular arc or radial progress indicator, and a threshold alert banner that appears in red when risk score exceeds 70.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-live-animated-heatmap-panel-using-a-canvas-or-svg-grid-that-represents-the-campus-layout-each-cell-s-color-intensity-cool-blue-warm-red-reflects-congestion-level-at-that-grid-coordinate-animate-the-heatmap-smoothly-each-data-tick-to-simulate-live-movement-overlay-zone-labels-gate-a-gate-b-shuttle-stop-on-the-heatmap",
+      "title": "Create a live animated heatmap panel using a canvas or SVG grid that represents the campus layout. Each cell's color intensity (cool blue → warm red) reflects congestion level at that grid coordinate. Animate the heatmap smoothly each data tick to simulate live movement. Overlay zone labels (Gate A, Gate B, Shuttle Stop) on the heatmap.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-zone-based-analytics-panel-listing-all-defined-zones-gate-a-gate-b-shuttle-stop-event-hall-for-each-zone-display-current-people-count-density-badge-risk-score-bar-and-an-alert-indicator-allow-the-user-to-click-a-zone-to-expand-its-detail-view-showing-a-mini-sparkline-of-recent-count-history",
+      "title": "Build a zone-based analytics panel listing all defined zones (Gate A, Gate B, Shuttle Stop, Event Hall). For each zone, display: current people count, density badge, risk score bar, and an alert indicator. Allow the user to click a zone to expand its detail view showing a mini sparkline of recent count history.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-predictive-insights-panel-that-displays-upcoming-congestion-predictions-for-each-zone-over-the-next-10-15-minutes-each-prediction-card-must-show-predicted-people-count-time-window-and-a-contextual-suggested-action-e-g-dispatch-extra-shuttle-open-additional-gate-trigger-crowd-safety-alert-use-confidence-indicators-to-make-predictions-feel-ai-generated",
+      "title": "Create a predictive insights panel that displays upcoming congestion predictions for each zone over the next 10–15 minutes. Each prediction card must show: predicted people count, time window, and a contextual suggested action (e.g., 'Dispatch extra shuttle', 'Open additional gate', 'Trigger crowd safety alert'). Use confidence indicators to make predictions feel AI-generated.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-edge-ai-system-status-panel-that-displays-simulated-metrics-current-inference-mode-edge-cloud-fallback-processing-latency-ms-frames-per-second-cpu-gpu-utilization-percentage-simulated-and-a-live-text-readout-explaining-amd-hardware-optimization-running-on-amd-ryzen-ai-npu-accelerated-inference-at-15ms-latency-include-a-toggle-to-switch-between-edge-mode-and-cloud-mode-that-visually-changes-the-panel-state",
+      "title": "Build an Edge AI system status panel that displays simulated metrics: current inference mode (Edge / Cloud fallback), processing latency (ms), frames per second, CPU/GPU utilization percentage (simulated), and a live text readout explaining AMD hardware optimization ('Running on AMD Ryzen AI – NPU-accelerated inference at <15ms latency'). Include a toggle to switch between 'Edge Mode' and 'Cloud Mode' that visually changes the panel state.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-multi-camera-aggregation-panel-showing-a-simulated-camera-grid-4-cameras-main-gate-shuttle-bay-event-hall-east-event-hall-west-each-camera-tile-displays-its-feed-simulation-animated-canvas-camera-name-and-per-camera-people-count-a-bandwidth-efficiency-indicator-shows-simulated-data-compression-ratio-and-streaming-bandwidth-usage",
+      "title": "Create a multi-camera aggregation panel showing a simulated camera grid (4 cameras: Main Gate, Shuttle Bay, Event Hall East, Event Hall West). Each camera tile displays its feed simulation (animated canvas), camera name, and per-camera people count. A bandwidth efficiency indicator shows simulated data compression ratio and streaming bandwidth usage.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-system-architecture-diagram-panel-rendered-as-an-interactive-svg-or-canvas-visualization-showing-the-data-flow-campus-cameras-edge-node-amd-hardware-inference-engine-yolo-local-aggregator-cloud-sync-dashboard-each-node-should-be-labeled-and-connected-by-animated-flow-lines-include-a-deployment-strategy-summary-section-beneath-it",
+      "title": "Add a system architecture diagram panel rendered as an interactive SVG or canvas visualization showing the data flow: Campus Cameras → Edge Node (AMD Hardware) → Inference Engine (YOLO) → Local Aggregator → Cloud Sync → Dashboard. Each node should be labeled and connected by animated flow lines. Include a deployment strategy summary section beneath it.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-hackathon-demo-mode-with-a-top-navigation-bar-that-includes-app-name-campus-flow-ai-an-amd-hackathon-badge-a-demo-mode-toggle-that-auto-simulates-escalating-crowd-scenarios-normal-surge-alert-a-system-clock-and-a-smart-city-scale-callout-explaining-scalability-to-city-wide-traffic-management",
+      "title": "Implement a hackathon demo mode with a top navigation bar that includes: app name ('Campus Flow AI'), an AMD Hackathon badge, a 'Demo Mode' toggle that auto-simulates escalating crowd scenarios (normal → surge → alert), a system clock, and a 'Smart City Scale' callout explaining scalability to city-wide traffic management.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-react-query-polling-loop-that-calls-the-backend-simulatetick-update-function-and-all-query-functions-getzones-getheatmap-getalerts-getpredictions-on-a-2-second-interval-updating-all-dashboard-panels-in-real-time-without-page-reloads",
+      "title": "Implement a React Query polling loop that calls the backend simulateTick() update function and all query functions (getZones, getHeatmap, getAlerts, getPredictions) on a 2-second interval, updating all dashboard panels in real time without page reloads.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-usequeries-ts-hook-and-dashboardpage-tsx-to-consume-real-backend-data-from-the-new-getzonehistory-getsystemstats-and-the-updated-getpredictions-functions-remove-frontend-only-fallback-simulation-for-data-that-is-now-served-by-the-backend-and-pass-backend-sourced-history-arrays-directly-to-zonecard-sparklines-and-predictiveinsightspanel",
+      "title": "Update the frontend useQueries.ts hook and DashboardPage.tsx to consume real backend data from the new getZoneHistory(), getSystemStats(), and the updated getPredictions() functions. Remove frontend-only fallback simulation for data that is now served by the backend, and pass backend-sourced history arrays directly to ZoneCard sparklines and PredictiveInsightsPanel.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Real-time people detection with YOLO model simulation, bounding boxes, and live count display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Crowd density classification (LOW/MEDIUM/HIGH) with risk score 0-100 and threshold-based alerts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Live animated heatmap visualization overlay showing congestion hotspots",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Zone-based analytics with custom zones (Gate A, Gate B, Shuttle Stop), per-zone counts and alerts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Predictive congestion insights 10-15 minutes ahead with actionable suggestions (dispatch shuttle, open gate, safety alert)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Edge AI simulation with low-latency inference, AMD hardware optimization explanation, and latency benchmarking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Dashboard REST API structure for live count, risk score, alerts, and heatmap image endpoints",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "System architecture diagram (Edge + Cloud), data flow explanation, folder structure, and deployment strategy",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Multi-camera aggregation simulation, bandwidth-efficient streaming, and lightweight digital twin visualization",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Hackathon demo flow with smart city scalability narrative and judge-facing presentation design",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Create a Motoko backend actor that stores and serves simulated live campus data: per-zone people counts, risk scores (0–100), density level (LOW/MEDIUM/HIGH), active alerts, prediction data, and a heatmap data grid. Expose query and update functions to read and update this state. Use a timer or incremental update pattern to simulate live data changes.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add a realistic backend with actual data simulation logic, including proper state management, incremental tick updates, realistic crowd behavior patterns, and full integration with all frontend panels",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Expand the Motoko backend actor to implement a realistic incremental tick simulation engine. Each call to simulateTick() must update per-zone people counts using time-of-day-aware crowd behavior patterns (e.g., morning surge, midday peak, evening dispersal), compute risk scores (0–100) from counts relative to zone capacity thresholds, derive density levels (LOW/MEDIUM/HIGH) from risk scores, generate active alerts when risk exceeds 70, and update a 10×10 heatmap data grid with smooth interpolated intensity values based on zone congestion. Persist all state in stable actor variables so data accumulates across ticks.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add backend functions for zone capacity configuration: store a maximum capacity per zone (Gate A: 200, Gate B: 150, Shuttle Stop: 100, Event Hall: 500) and use these values to compute risk scores in the tick engine. Expose a query function getZoneCapacities() returning the capacity map.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement a backend prediction generation function that, on each simulateTick() call, computes predictions for each zone 10 and 15 minutes into the future by projecting the current trend (rate of change over the last 5 ticks) forward. Store up to 20 prediction records per zone and expose them via getPredictions(). Each prediction must include: zoneId, predictedCount, riskScore, timeWindowMinutes, and a suggested action derived from the predicted risk score.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add a historical count snapshot ring buffer in the backend: store the last 25 people-count snapshots per zone each time simulateTick() is called. Expose a getZoneHistory(zoneId: Text) query function returning the array of historical counts for sparkline rendering. This replaces frontend-only history tracking in useZoneHistory.ts with authoritative backend data.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Add a getSystemStats() query function to the backend that returns aggregate statistics: total campus people count, overall campus risk score (weighted average across zones), number of active alerts, current scenario phase name (e.g., 'MORNING_SURGE', 'MIDDAY_PEAK', 'EVENING_DISPERSAL', 'NIGHT_LOW') derived from the simulated time-of-day cycle, and the current tick counter. This gives the frontend a single endpoint for top-level dashboard KPIs.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Traffic & Footfall Intelligence - Smart Campus",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
